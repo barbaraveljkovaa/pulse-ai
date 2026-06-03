@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: ai-usage-tracking-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/aiusage}
+    username: ${DATABASE_USERNAME:aiusage}
+    password: ${DATABASE_PASSWORD:aiusage}
+    hikari:
+      maximum-pool-size: ${DATABASE_POOL_MAX:10}
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+  security:
+    internal-secret: ${INTERNAL_API_SECRET:}
+  jwt:
+    secret: ${JWT_SECRET:development-only-jwt-secret-key-32chars-min}
+    expiration: ${JWT_EXPIRATION:PT8H}
+    issuer: ${JWT_ISSUER:ai-usage-admin}
+  admin:
+    bootstrap-email: ${ADMIN_EMAIL:admin@example.com}
+    bootstrap-password: ${ADMIN_PASSWORD:change-me-admin}
+  redis:
+    enabled: ${REDIS_ENABLED:true}
+    quota-cache-ttl: ${REDIS_QUOTA_CACHE_TTL:PT5M}
+    plan-cache-ttl: ${REDIS_PLAN_CACHE_TTL:PT1H}
+  quota:
+    enforce-on-ingest: ${QUOTA_ENFORCE:true}
+    max-tokens-per-window: ${QUOTA_MAX_TOKENS_PER_WINDOW:0}
+    token-rate-window: ${QUOTA_TOKEN_RATE_WINDOW:PT1M}
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+logging:
+  level:
+    com.aiusage.tracking: INFO
